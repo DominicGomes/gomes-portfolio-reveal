@@ -1,0 +1,69 @@
+PAGES: 1
+---PAGE 1---
+DOMINIC CLEARY
+GOMES
+FULL STACK DEVELOPER
+CONTACT
+880 1329601123
+dominicgomes24@gmail.com
+linkedin.com/in/dominic-gom
+es-443a13252
+dominic-gomes.netlify.app
+SKILLS
+REFERENCE
+Leemon Candra Prodeep
+CTO, Pulse Tech Ltd.
+880 1978907987
+leemonchandra@gmail.com
+Anthony Tanmay Gomes
+Senior Software Engineer Team
+Lead), The Christian Cooperative
+Credit Union Limited
+880 1686514521
+anthonydikcian007@gmail.com
+React
+Flutter
+API development
+C#
+ASP.NET MVC 5
+SQL
+Dart
+Kotlin and Android Studio
+PROFILE
+Full Stack Developer with hands-on experience in React for enterprise ERP
+systems and in cross-platform mobile development with Flutter. Committed to
+clean, maintainable code and reliable delivery.
+WORK EXPERIENCE
+InsureCow Sep 2026  Present
+Full Stack Developer
+Develop and maintain React user interfaces for the ERP project.
+Implement new features and enhancements in collaboration with the project
+team.
+Contribute to cross-platform mobile development using Flutter and Dart.
+The Christian Cooperative Credit Union
+Limited
+Mar 2024  Mar 2026
+Junior Software Engineer
+Developed and maintained a large-scale ERP system built with C# and
+ASP.NET MVC 5.
+Enhanced existing modules and improved functionality based on business
+requirements.
+Implemented secure server-side solutions using MVC architecture.
+Diagnosed and resolved production issues, with debugging, testing and
+troubleshooting to keep the application stable.
+Pulse Tech Ltd. Jan 2023  Feb 2024
+Assistant Software Engineer
+Designed and developed applications for both iOS and Android.
+Analyzed user requirements, created prototypes and wrote clean, efficient
+code.
+EDUCATION
+B.Sc. in Computing and Information Systems, 2023
+Daffodil International University
+CGPA 3.43
+H.S.C., Business Studies, 2018
+Notre Dame College
+GPA 4.83
+S.S.C., Business Studies, 2016
+Bandura Holy Cross High School
+GPA 4.83
+

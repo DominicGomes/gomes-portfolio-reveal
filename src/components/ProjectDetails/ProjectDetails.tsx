@@ -1,116 +1,101 @@
-import React, { useEffect, useState } from 'react';
-import { Icon } from '@iconify/react';
-import { Smartphone, Monitor, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Project } from '@/types/Project';
-import medipos1 from '/medipos1.png';
-import medipos2 from '/medipos2.png';
-import medipos3 from '/medipos3.png';
-import medipos4 from '/medipos4.png';
-import medbook1 from '/medbook1.png';
-import medbook2 from '/medbook2.png';
-import medbook3 from '/medbook3.png';
-import medbook4 from '/medbook4.png';
-import medbook5 from '/medbook5.png';
-import erpImg from '/erp.png';
-import erpImg0 from '/erp0.png';
-import erpImg1 from '/erp1.png';
-import erpImg2 from '/erp2.png';
-import erpImg3 from '/erp3.png';
-import erpImg4 from '/erp4.png';
-import erpImg5 from '/erp5.png';
-import erpImg6 from '/erp6.png';
-import lionCinema from '/lionCinema1.png';
-import lionCinema2 from '/lionCinema2.png';
-import lionCinema3 from '/lionCinema3.png';
-// import medbox1 from '/medboxImg.png';
-import medbox2 from '/medbox2.png';
-import medbox3 from '/medbox3.png';
-import medbox4 from '/medbox4.png';
-import medbox5 from '/medbox5.png';
-import Medbook from '/MedbookImg.png';
-import Lion from '/LionCinema.jpg';
-import Medbox from '/medboxImg.png';
-import MediPOS from '/MediPos.png';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Autoplay, Pagination } from 'swiper/modules';
+import React, { useEffect, useState } from "react";
+import { Smartphone, Monitor, Rocket, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Autoplay, Pagination } from "swiper/modules";
 // @ts-ignore: allow side-effect CSS import without type declarations
-import 'swiper/css';
+import "swiper/css";
 // @ts-ignore: allow side-effect CSS import without type declarations
-import 'swiper/css/navigation';
-import Aos from 'aos';
-import { SparklesCore } from '../ui/sparkles';
-import { motion } from 'framer-motion';
+import "swiper/css/navigation";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import ProjectCard, { ShowcaseProject } from "./ProjectCard";
 
-const projects: Project[] = [
+/* ------------------------------------------------------------------ */
+/* Data                                                                */
+/* ------------------------------------------------------------------ */
+
+const webProjects: ShowcaseProject[] = [
   {
-    id: "1",
-    title: "ERP",
-    description: "An ERP solution for financial services.",
+    id: "insurecow",
+    title: "InsureCow",
+    description:
+      "A web ERP for insurance and farm operations, covering organizations, branches, farmers, crops, livestock, inventory and accounting.",
     longDescription:
-      "A comprehensive ERP solution to manage and streamline all aspects of the financial services. This project is made with the MVC 5 architectural pattern, separating concerns into Models, Views, and Controllers.",
-    image: erpImg,
-    images: [erpImg0, erpImg1, erpImg2, erpImg3, erpImg4, erpImg5, erpImg6],
+      "InsureCow is a web ERP platform that brings insurance policies, claims, farmer records, crop programs, livestock, inventory, accounting and sales into one secure sign-in. Organizations and branches work from a shared dashboard, with reports on premiums, claims and stock movement.",
+    image: "/insurecow-logo.png",
+    thumbnailType: "logo",
+    images: [
+      "/insurecow-dashboard.png",
+      "/insurecow-supplies.png",
+      "/insurecow-crop.png",
+      "/insurecow-login.png",
+    ],
     category: "web",
-    technologies: ["ASP.Net", "C#", "JavaScript", "SQL Server", "HTML", "CSS"],
+    status: "live",
+    technologies: ["React", "API integration"],
     contributions: [
-      "Designed and implemented new modules according to the requirements of the management",
-      "I generate, integrate, and verify APIs when needed to ensure proper data flow.",
-      "Implemented several RDLC reports based on management requirements.",
-      "Involed in regular bug fixing on the live application.",
+      "Develop and maintain React user interfaces for the ERP project.",
+      "Implement new features and enhancements in collaboration with the project team.",
+    ],
+    highlightColorClass: "bg-portfolio-accent/60",
+  },
+  {
+    id: "enterprise-erp",
+    title: "Enterprise ERP",
+    description:
+      "A large-scale enterprise ERP system built with C# and ASP.NET MVC 5 for a credit union.",
+    longDescription:
+      "Enterprise ERP is a large-scale business system built with C# and ASP.NET MVC 5, backed by SQL Server. It handles core business workflows, secure server-side processing and reporting.",
+    image: "/erp.png",
+    images: ["/erp.png"],
+    category: "web",
+    status: "live",
+    technologies: ["ASP.NET MVC 5", "C#", "SQL Server"],
+    contributions: [
+      "Developed and maintained a large-scale ERP system built with C# and ASP.NET MVC 5.",
+      "Implemented secure server-side solutions using MVC architecture.",
+      "Enhanced existing modules and improved functionality based on business requirements.",
+      "Diagnosed and resolved production issues through debugging, testing, and troubleshooting.",
     ],
     highlightColorClass: "bg-emerald-600/40",
   },
+];
+
+const publishedAndroid: ShowcaseProject[] = [
+
   {
-    id: "2",
-    title: 'Medbox',
-    description:
-      'A business-focused application for healthcare providers and pharmaceutical businesses.',
-    longDescription:
-      'Medbox is a medical platform tailored for businesses, connecting healthcare providers with pharmaceutical companies. The app ensures secure data handling and real-time updates for efficient business management.',
-    image: Medbox,
-    images: [medbox2, medbox3, medbox4, medbox5],
-    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.pulsetechltd.medbox&hl=en',
-    appStoreUrl: 'https://apps.apple.com/us/app/medbox-bd/id1641085153',
-    category: 'android',
-    contributions: [
-      'Developed core features for inventory and distribution management.',
-      'Implemented secure authentication and data encryption.',
-      'Integrated analytics dashboard for business insights.',
-    ],
-    technologies: ['Flutter', 'Dart'],
-    highlightColorClass: "bg-orange-800/40",
-  },
-  {
-    id: "3",
+    id: "lion-cinema",
     title: "Lion Cinema",
     description: "A ticket booking application.",
     longDescription:
-      "Lion Cinema is a mobile application that enhances the movie-going experience by allowing users to browse movies, view showtimes, select seats, and book tickets securely. The app includes features like movie trailers, user reviews, and digital ticket storage, making it a one-stop solution for cinema enthusiasts.",
-    image: Lion,
-    images: [lionCinema, lionCinema2, lionCinema3],
+      "Lion Cinema lets users browse movies, view showtimes, select seats and book tickets securely. It includes movie trailers, user reviews and digital ticket storage.",
+    image: "/LionCinema.jpg",
+    images: ["/lionCinema1.png", "/lionCinema2.png", "/lionCinema3.png"],
     category: "android",
-    technologies: ["Flutter", "Dart"],
+    status: "live",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.pulsetechltd.owner&hl=en",
     appStoreUrl: "https://apps.apple.com/us/app/medipos-owner/id1623117486",
+    technologies: ["Flutter", "Dart"],
     contributions: [
-      "Designed and implemented the full user-friendly interface for browsing movies and booking tickets.",
+      "Designed and implemented the user interface for browsing movies and booking tickets.",
       "Published the app on the Play Store and App Store, managed store assets and releases.",
       "Implemented payment gateway integration for secure transactions.",
     ],
     highlightColorClass: "bg-red-900/80",
   },
   {
-    id: "4",
+    id: "medipos-owner",
     title: "MediPOS Owner",
-    description: "A POS application for pharmacy owners",
+    description: "A POS application for pharmacy owners.",
     longDescription:
-      "MediPOS owner is an excellent android application for the Pharmacy owner, which allows them to keep track of all of the day-to-day activities associated with their pharmacies, including sales, purchases, returns, adjustments, and other expenses.",
-    image: MediPOS,
-    images: [medipos1, medipos2, medipos3],
+      "MediPOS Owner helps pharmacy owners track day-to-day activity across their pharmacies, including sales, purchases, returns, adjustments and expenses.",
+    image: "/MediPos.png",
+    images: ["/medipos1.png", "/medipos2.png", "/medipos3.png"],
     category: "android",
-    technologies: ["Flutter", "Dart"],
+    status: "live",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.pulsetechltd.owner&hl=en",
     appStoreUrl: "https://apps.apple.com/us/app/medipos-owner/id1623117486",
+    technologies: ["Flutter", "Dart"],
     contributions: [
       "Improved UI and ensured visual consistency across all screens for better usability.",
       "Integrated interactive graphs to visualize sales and performance data.",
@@ -120,268 +105,223 @@ const projects: Project[] = [
     highlightColorClass: "bg-portfolio-accent/60",
   },
   {
-    id: "5",
-    title: 'Medbook',
-    description:
-      'A comprehensive medicine directory application.',
+    id: "medbook",
+    title: "Medbook",
+    description: "A comprehensive medicine directory application.",
     longDescription:
-      'Medbook is a robust mobile application designed to serve as a comprehensive medicine directory. It provides detailed information on medications, including dosages, side effects, and medical guidance, catering to both healthcare professionals and patients. The app features a user-friendly interface with search functionality, offline access, and regular updates to ensure accuracy.',
-    image: Medbook,
-    images: [medbook1, medbook2, medbook3, medbook4, medbook5],
-    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.pulsetechltd.medbook&hl=en',
-    appStoreUrl: 'https://apps.apple.com/us/app/medbook-bd/id1641500203',
-    category: 'android',
+      "Medbook is a mobile medicine directory with details on medications, including dosages, side effects and medical guidance. It offers search, offline access and regular updates.",
+    image: "/MedbookImg.png",
+    images: ["/medbook1.png", "/medbook2.png", "/medbook3.png", "/medbook4.png", "/medbook5.png"],
+    category: "android",
+    status: "live",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.pulsetechltd.medbook&hl=en",
+    appStoreUrl: "https://apps.apple.com/us/app/medbook-bd/id1641500203",
+    technologies: ["Flutter", "Dart"],
     contributions: [
-      'Designed and implemented the UI/UX for the mobile application.',
-      'Integrated APIs for real-time medicine data retrieval.',
-      'Optimized offline storage for seamless user experience.',
+      "Designed and implemented the UI/UX for the mobile application.",
+      "Integrated APIs for real-time medicine data retrieval.",
+      "Optimized offline storage for a seamless user experience.",
     ],
-    technologies: ['Flutter', 'Dart'],
     highlightColorClass: "bg-portfolio-accent/60",
   },
 ];
 
-// ========== ProjectCard ==========
-interface ProjectCardProps {
-  project: Project;
-  onClick: () => void;
-  delay: number;
-}
+const developmentAndroid: ShowcaseProject[] = [
+  {
+    id: "farmos-360",
+    title: "FarmOS 360",
+    description:
+      "Farm management app for livestock records, supply stock, and income and expenses.",
+    longDescription:
+      "FarmOS 360 is a mobile app for farm owners to run their farm from one place. Livestock can be registered by scanning the animal's muzzle with the camera, and each animal has its own record with weight, health and vaccination details. Supply stock is tracked as it comes in and goes out, and a dashboard shows monthly income, expenses and net profit. The app is available in Bengali and English.",
+    image: "/farmos-logo.png",
+    thumbnailType: "logo",
+    images: [
+      "/farmos-1.png",
+      "/farmos-2.png",
+      "/farmos-3.png",
+      "/farmos-4.png",
+      "/farmos-5.png",
+    ],
+    category: "android",
+    status: "in-development",
+    technologies: [],
+    contributions: [],
+    highlightColorClass: "bg-green-700/50",
+  },
+  {
+    id: "agricore",
+    title: "Agricore",
+    description:
+      "Field app for land and crop records, built for the InsureCow land survey with offline support.",
+    longDescription:
+      "AgriCore is a mobile app for the InsureCow land survey. Surveyors record land details such as area, soil and land type, and register crops by season, planting date and stage. Work can be saved offline on the device and synced once the phone is back online, with draft, pending and completed status shown for each record. The app is available in Bengali and English.",
+    image: "/agricore-logo.png",
+    thumbnailType: "logo",
+    images: [
+      "/agricore-1.png",
+      "/agricore-2.png",
+      "/agricore-3.png",
+      "/agricore-4.png",
+      "/agricore-5.png",
+      "/agricore-6.png",
+    ],
+    category: "android",
+    status: "in-development",
+    technologies: [],
+    contributions: [],
+    highlightColorClass: "bg-lime-700/50",
+  },
+];
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, delay }) => (
-  <div
-    className="group cursor-pointer hover-scale"
-    data-aos="zoom-in"
-    data-aos-delay={delay}
-    onClick={onClick}
-  >
-    <div className="bg-gray-800/60 backdrop-blur-md rounded-lg overflow-hidden border border-gray-700/50 hover:border-portfolio-accent/60 transition-all duration-300 hover:shadow-[0_4px_15px_rgba(60,121,158,0.6)] will-change-transform preserve-3d">
-      <div className="relative overflow-hidden h-48">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div
-            className={`opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 ease-out px-4 py-2 rounded-full text-sm text-white font-medium border border-white/20 backdrop-blur-sm ${project.highlightColorClass || 'bg-purple-800/40'
-              }`}
-          >
-            Click to view details
-          </div>
+/* ------------------------------------------------------------------ */
+/* Image slider                                                        */
+/* ------------------------------------------------------------------ */
 
-        </div>
-
-        {/* Technologies overlay */}
-        <div className="absolute inset-0 flex flex-wrap items-end p-4 gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          {project.technologies.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="bg-black/70 px-2 py-0.5 text-xs rounded-full border border-portfolio-accent border"
-            >
-              {tech}
-            </span>
-
-          ))}
-          {project.technologies.length > 4 && (
-            <span className="bg-black/70 px-2 py-0.5 text-xs rounded-full border border-portfolio-accent/30">
-              +{project.technologies.length - 4} more
-            </span>
-
-          )}
-        </div>
-      </div>
-
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-white mb-2 group-hover:text-portfolio-accent transition-colors">
-          {project.title}
-        </h3>
-        <p className="text-gray-300 mb-4 line-clamp-2">{project.description}</p>
-
-      </div>
-    </div>
-  </div>
-);
-
-// ========== ProjectGrid ==========
-interface ProjectGridProps {
-  projects: Project[];
-  onProjectClick: (project: Project) => void;
-}
-
-const ProjectGrid: React.FC<ProjectGridProps> = ({ projects, onProjectClick }) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in">
-    {projects.map((project, index) => (
-      <ProjectCard
-        key={project.id}
-        project={project}
-        onClick={() => onProjectClick(project)}
-        delay={index * 100}
-      />
-    ))}
-  </div>
-);
-interface ProjectImageSliderProps {
+const ProjectImageSlider = ({
+  images,
+  category,
+}: {
   images: string[];
-  category: 'web' | 'android'; // or whatever other types you support
-}
-
-const ProjectImageSlider: React.FC<ProjectImageSliderProps> = ({ images, category }) => {
-  const imageClass =
-    category === 'web'
-      ? 'object-contain bg-black' // Add background if needed for spacing
-      : 'object-cover';
-
-  return (
-    <div className="relative w-full h-96 overflow-hidden rounded-lg">
-      <Swiper
-        autoplay={{
-          delay: 4000,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
-        loop={true}
-        grabCursor={true}
-        slidesPerView={1}
-        spaceBetween={20}
-        navigation={{
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
-        }}
-        pagination={{
-          clickable: true,
-          el: ".swiper-pagination",
-        }}
-        speed={800}
-        modules={[Navigation, Autoplay, Pagination]}
-        className="w-full h-full"
-      >
-        {images.map((img, i) => (
-          <SwiperSlide key={i}>
-            <div className="relative w-full h-96 overflow-hidden rounded-lg">
-              {/* Blurred Background Image */}
-              <div className="absolute inset-0 w-full h-full bg-black">
-                <img
-                  src={img}
-                  alt={`Project image ${i + 1} blurred`}
-                  className="w-full h-full object-cover blur-2xl scale-110 opacity-60"
-                />
-              </div>
-
-              {/* Foreground Main Image */}
-              <div className="relative z-10 w-full h-full flex items-center justify-center">
-                <img
-                  src={img}
-                  alt={`Project image ${i + 1}`}
-                  className={`max-h-full ${category === 'web' ? 'object-contain' : 'object-cover'} z-10`}
-                />
-              </div>
+  category: "web" | "android";
+}) => (
+  <div className="relative h-96 w-full overflow-hidden rounded-lg">
+    <Swiper
+      modules={[Navigation, Autoplay, Pagination]}
+      autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+      loop={images.length > 1}
+      grabCursor
+      speed={700}
+      navigation={{ nextEl: ".proj-next", prevEl: ".proj-prev" }}
+      pagination={{ clickable: true, el: ".proj-pagination" }}
+      className="h-full w-full"
+    >
+      {images.map((img, i) => (
+        <SwiperSlide key={i}>
+          <div className="relative h-96 w-full overflow-hidden bg-black">
+            {/* Blurred backdrop */}
+            <img
+              src={img}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+            />
+            {/* Foreground image */}
+            <div className="relative z-10 flex h-full w-full items-center justify-center">
+              <img
+                src={img}
+                alt={`Screenshot ${i + 1}`}
+                className={`max-h-full max-w-full ${
+                  category === "web" ? "object-contain" : "object-cover"
+                }`}
+              />
             </div>
-          </SwiperSlide>
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
 
-        ))}
+    {images.length > 1 && (
+      <>
+        <button
+          className="proj-prev absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white hover:bg-black/60"
+          aria-label="Previous image"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          className="proj-next absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white hover:bg-black/60"
+          aria-label="Next image"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </>
+    )}
+    <div className="proj-pagination absolute bottom-3 left-1/2 z-20 -translate-x-1/2" />
+  </div>
+);
 
-        {images.length > 1 && (
-          <>
-            <button className="swiper-button-prev absolute left-4 top-1/2 transform -translate-y-1/2 text-white z-10">
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button className="swiper-button-next absolute right-4 top-1/2 transform -translate-y-1/2 text-white z-10">
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </>
-        )}
-      </Swiper>
+/* ------------------------------------------------------------------ */
+/* Modal                                                               */
+/* ------------------------------------------------------------------ */
 
-      <div className="swiper-pagination absolute bottom-4 left-1/2 transform -translate-x-1/2 z-10" />
-    </div>
-  );
-};
-
-// ========== ProjectModal ==========
-interface ProjectModalProps {
-  project: Project;
+const ProjectModal = ({
+  project,
+  onClose,
+}: {
+  project: ShowcaseProject;
   onClose: () => void;
-}
-
-const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false); 
+}) => {
+  const [visible, setVisible] = useState(false);
+  const images = project.images?.length ? project.images : [project.image];
+  const inDevelopment = project.status === "in-development";
 
   useEffect(() => {
-    setIsVisible(true);
-    document.body.style.overflow = 'hidden';
+    setVisible(true);
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && handleClose();
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    if (e.currentTarget.scrollTop > 0) {
-      setIsScrolled(true);
-    } else {
-      setIsScrolled(false);
-    }
-  };
-
   const handleClose = () => {
-    setIsVisible(false);
-    setTimeout(onClose, 300);
+    setVisible(false);
+    setTimeout(onClose, 250);
   };
-
-  const images = project.images || [project.image];
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity duration-300 ${
-        isVisible ? 'opacity-100' : 'opacity-0'
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm transition-opacity duration-300 ${
+        visible ? "opacity-100" : "opacity-0"
       }`}
       onClick={handleClose}
     >
       <div
-        className={`relative w-full max-w-4xl max-h-[90vh] bg-gray-800/80 backdrop-blur-md border border-gray-700/50 rounded-lg overflow-hidden transition-all duration-300 ${
-          isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+        role="dialog"
+        aria-modal="true"
+        className={`relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-gray-700/50 bg-gray-800/90 backdrop-blur-md transition-all duration-300 ${
+          visible ? "scale-100 opacity-100" : "scale-95 opacity-0"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-700/50">
+        <div className="flex items-start justify-between border-b border-gray-700/50 p-6">
           <div>
             <h2 className="text-2xl font-bold text-white">{project.title}</h2>
-            <span className="text-purple-300 text-sm">
-              {project.category === 'web' ? 'Web Application' : 'Android Application'}
-            </span>
+            <p className="mt-1 text-sm text-portfolio-accent">
+              {project.category === "web" ? "Web Application" : "Android Application"}
+              {inDevelopment && " · In development"}
+            </p>
           </div>
           <button
             onClick={handleClose}
-            className="text-gray-400 hover:text-white hover:bg-white/10 rounded-full p-2 transition-colors"
+            className="rounded-full p-2 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+            aria-label="Close"
           >
-            <X className="w-6 h-6" />
+            <X className="h-6 w-6" />
           </button>
         </div>
 
-        {/* Content */}
-        <div
-          className="max-h-[calc(90vh-120px)] pr-2 scroll-smooth-hidden overflow-y-auto"
-          onScroll={handleScroll} // Attach scroll event listener
-        >
-          <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-10" />
-          <div className="p-6 space-y-8">
-            {/* Project Images + Action Buttons */}
+        {/* Scrollable body */}
+        <div className="overflow-y-auto p-6">
+          <div className="space-y-8">
             <div className="relative">
               <ProjectImageSlider images={images} category={project.category} />
 
-              {project.category === 'android' && (
-                <div className="absolute top-4 right-4 flex gap-2 z-20">
+              {(project.playStoreUrl || project.appStoreUrl) && (
+                <div className="absolute right-4 top-4 z-30 flex gap-2">
                   {project.playStoreUrl && (
                     <a
                       href={project.playStoreUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-colors shadow"
+                      className="flex items-center gap-2 rounded-lg bg-green-600 px-3 py-2 text-sm text-white shadow hover:bg-green-700"
                     >
-                      <Smartphone className="w-4 h-4" />
-                      <span>Play Store</span>
+                      <Smartphone className="h-4 w-4" /> Play Store
                     </a>
                   )}
                   {project.appStoreUrl && (
@@ -389,61 +329,48 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                       href={project.appStoreUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors shadow"
+                      className="flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm text-white shadow hover:bg-blue-700"
                     >
-                      <Smartphone className="w-4 h-4" />
-                      <span>App Store</span>
+                      <Smartphone className="h-4 w-4" /> App Store
                     </a>
                   )}
                 </div>
               )}
             </div>
 
-            {/* Description */}
-            <div>
-              <h3 className="text-xl font-semibold text-white mb-3">About This Project</h3>
-              <p className="text-gray-300 leading-relaxed">{project.longDescription}</p>
-            </div>
+            <section>
+              <h3 className="mb-3 text-xl font-semibold text-white">About this project</h3>
+              <p className="leading-relaxed text-gray-300">{project.longDescription}</p>
+            </section>
 
-            {/* Contribution */}
             {project.contributions && project.contributions.length > 0 && (
-              <div>
-                <h3 className="text-xl font-semibold text-white mb-3">My Contributions</h3>
-                <div className="space-y-4 text-gray-300">
+              <section>
+                <h3 className="mb-3 text-xl font-semibold text-white">My contributions</h3>
+                <ul className="space-y-3 text-gray-300">
                   {project.contributions.map((item, idx) => (
-                    <div key={idx} className="flex items-start space-x-2">
-                      <div className="w-2 h-2 mt-2 bg-purple-500 rounded-full"></div>
-                      <p>{item}</p>
-                    </div>
+                    <li key={idx} className="flex items-start gap-3">
+                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-portfolio-accent" />
+                      <span>{item}</span>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </section>
             )}
 
-            {/* Technologies */}
-            <div>
-              <h3 className="text-xl font-semibold text-white mb-3">Technologies Used</h3>
-              <div className="flex flex-wrap gap-4">
-                {project.technologies.map((tech, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 bg-purple-500/20 border border-purple-500/30 rounded-full text-purple-300 text-sm font-medium"
-                    style={{
-                      animation: `float ${3 + index * 0.5}s ease-in-out infinite`,
-                      animationDelay: `${index * 0.2}s`,
-                    }}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Scroll Indicator - Conditionally Rendered */}
-            {!isScrolled && (
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 animate-bounce text-white text-xs opacity-70">
-                <Icon icon="icon-park-solid:down-two" className="text-xl text-portfolio-accent/70" />
-              </div>
+            {project.technologies.length > 0 && (
+              <section>
+                <h3 className="mb-3 text-xl font-semibold text-white">Technologies used</h3>
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-portfolio-accent/30 bg-portfolio-accent/10 px-3 py-1 text-sm font-medium text-portfolio-accent"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
         </div>
@@ -451,95 +378,97 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
     </div>
   );
 };
-// ========== ProjectTabs ==========
-interface ProjectTabsProps {
-  activeTab: 'web' | 'android';
-  onTabChange: (tab: 'web' | 'android') => void;
-}
 
-const ProjectTabs: React.FC<ProjectTabsProps> = ({ activeTab, onTabChange }) => (
-  <div className="flex justify-center mb-12">
-    <div className="bg-white/5 backdrop-blur-md rounded-lg p-2 border border-white/10">
-      <div className="flex gap-2 relative">
-        <button
-          onClick={() => onTabChange('android')}
-          className={`relative flex items-center gap-2 px-4 py-2 rounded-md transition-all duration-300 ${
-            activeTab === 'android'
-              ? 'bg-white text-slate-900 shadow-lg'
-              : 'text-white hover:bg-portfolio-accent'
-          }`}
-        >
-          <Smartphone size={20} />
-          <span className="font-medium">Android Apps</span>
-          {activeTab === 'android' && (
-            <motion.div
-              layoutId="activeTab"
-              className="absolute inset-0 bg-white rounded-md shadow-lg -z-10"
-              initial={false}
-              transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-            />
-          )}
-        </button>
-        <button
-          onClick={() => onTabChange('web')}
-          className={`relative flex items-center gap-2 px-4 py-2 rounded-md transition-all duration-300 ${
-            activeTab === 'web'
-              ? 'bg-white text-slate-900 shadow-lg'
-              : 'text-white hover:bg-portfolio-accent'
-          }`}
-        >
-          <Monitor size={20} />
-          <span className="font-medium">Web Projects</span>
-          {activeTab === 'web' && (
-            <motion.div
-              layoutId="activeTab"
-              className="absolute inset-0 bg-white rounded-md shadow-lg -z-10"
-              initial={false}
-              transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-            />
-          )}
-        </button>
+/* ------------------------------------------------------------------ */
+/* Section wrapper                                                     */
+/* ------------------------------------------------------------------ */
+
+const ShowcaseSection = ({
+  id,
+  icon,
+  title,
+  subtitle,
+  projects,
+  onOpen,
+}: {
+  id: string;
+  icon: React.ReactNode;
+  title: string;
+  subtitle: string;
+  projects: ShowcaseProject[];
+  onOpen: (p: ShowcaseProject) => void;
+}) => (
+  <section id={id} className="py-14">
+    <div className="mb-10 flex items-center gap-4">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-portfolio-accent/15 text-portfolio-accent">
+        {icon}
+      </div>
+      <div>
+        <h2 className="font-montserrat text-2xl font-bold text-white sm:text-3xl">{title}</h2>
+        <p className="mt-1 text-sm text-portfolio-text/70 sm:text-base">{subtitle}</p>
       </div>
     </div>
-  </div>
+
+    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, index) => (
+        <ProjectCard
+          key={project.id}
+          project={project}
+          index={index}
+          onOpen={() => onOpen(project)}
+        />
+      ))}
+    </div>
+  </section>
 );
 
-// ========== Main Page ==========
-const ProjectDetails: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'android' | 'web'>('android');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
 
-  const filteredProjects = projects.filter((project) =>
-    activeTab === 'web' ? !project.playStoreUrl : !!project.playStoreUrl
-  );
+const ProjectDetails = () => {
+  const [selected, setSelected] = useState<ShowcaseProject | null>(null);
+
   useEffect(() => {
-    Aos.init({
-      duration: 800,
-      once: true,
-    });
+    AOS.init({ duration: 800, once: true, offset: 80 });
   }, []);
-  return (
-    <div className="relative bg-portfolio-bg text-portfolio-text min-h-screen font-open-sans overflow-hidden">
-      {/* <SparklesCore
-        id="tsparticlesfullpage"
-        background="transparent"
-        minSize={0.6}
-        maxSize={1.4}
-        particleDensity={120}
-        className="absolute inset-0 w-full h-full z-10"
-        particleColor="#FFFFFF"
-      /> */}
-      {/* Background Layer */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-br from-portfolio-bg via-gray-900/80 to-portfolio-accent/20"></div>
 
-      {/* Foreground Content */}
-      <div className="relative z-10 container mx-auto px-4 py-12">
-        <ProjectTabs activeTab={activeTab} onTabChange={setActiveTab} />
-        <ProjectGrid projects={filteredProjects} onProjectClick={setSelectedProject} />
-        {selectedProject && (
-          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-        )}
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-portfolio-bg font-open-sans text-portfolio-text">
+      {/* Background */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-portfolio-bg via-gray-900/80 to-portfolio-accent/20" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <header className="mb-4 text-center">
+          <h1 className="font-montserrat text-4xl font-bold text-white sm:text-5xl">
+            My <span className="text-portfolio-accent">Projects</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-portfolio-text/70">
+            Enterprise platforms, published mobile apps and what I'm building next.
+          </p>
+        </header>
+
+        <ShowcaseSection
+          id="current-projects"
+          icon={<Rocket className="h-6 w-6" />}
+          title="Current Projects"
+          subtitle="The ERP and mobile apps I'm working on right now."
+          projects={[webProjects[0], ...developmentAndroid]}
+          onOpen={setSelected}
+        />
+
+        <ShowcaseSection
+          id="previous-projects"
+          icon={<Monitor className="h-6 w-6" />}
+          title="Previous Projects"
+          subtitle="Earlier work, including apps still live on the Play Store and App Store."
+          projects={[webProjects[1], ...publishedAndroid]}
+          onOpen={setSelected}
+        />
+
       </div>
+
+      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
     </div>
   );
 };

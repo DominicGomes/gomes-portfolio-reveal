@@ -3,8 +3,6 @@ import { Smartphone, Monitor, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Project } from '@/types/Project';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay, Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
 
 interface ProjectImageSliderProps {
   images: string[];
